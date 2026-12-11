@@ -268,8 +268,8 @@ const revealObserver = new IntersectionObserver(
 
 revealTargets.forEach((el) => revealObserver.observe(el));
 
-// Target date: December 27, 2026 at 2:30 PM CET (Positano, Italy)
-const WEDDING_DATE = new Date('2026-12-27T14:30:00+01:00').getTime();
+// Target date: December 27, 2026 at 2:30 PM PKT (Islamabad, Pakistan)
+const WEDDING_DATE = new Date('2026-12-27T14:30:00+05:00').getTime();
 
 function updateCountdown() {
   const now = Date.now();
@@ -318,10 +318,10 @@ if (addToCalendarBtn) {
       'BEGIN:VEVENT',
       'UID:abeera-mustafa-20261227@nikkah',
       'DTSTAMP:20261208T120000Z',
-      'DTSTART:20261227T133000Z',
-      'DTEND:20261227T230000Z',
+      'DTSTART:20261227T093000Z',
+      'DTEND:20261227T190000Z',
       'SUMMARY:Sarah & Joey Wedding',
-      'LOCATION:Villa San Giacomo\\, Via Santa Croce 16\\, 84017 Positano SA\\, Italy',
+      'LOCATION:Des Pardes Restaurant\\, Saidpur Village\\, Islamabad\\, Pakistan',
       'DESCRIPTION:Ceremony at 2:30 PM\\, Dinner at 5:00 PM\\, Party at 7:00 PM.',
       'END:VEVENT',
       'END:VCALENDAR',
@@ -372,7 +372,7 @@ if (rsvpForm && rsvpSuccess) {
     rsvpSuccessText.textContent =
       attending === 'yes'
         ? `We cannot wait to celebrate with you, ${nameInput.value.trim()} (${guests} guest${Number(guests) > 1 ? 's' : ''}).`
-        : `Thank you for letting us know, ${nameInput.value.trim()}. You will be missed in Positano.`;
+        : `Thank you for letting us know, ${nameInput.value.trim()}. You will be missed at the Nikkah.`;
 
     rsvpForm.hidden = true;
     rsvpSuccess.hidden = false;
