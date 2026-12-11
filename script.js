@@ -5,25 +5,54 @@ const audioToggle = document.getElementById('audioToggle');
 const bgMusic = document.getElementById('bgMusic');
 
 let audioPlaying = false;
+let userMutedAudio = false; // guest pressed mute: never restart on their behalf
+
+function showAudioState(isPlaying) {
+  audioPlaying = isPlaying;
+  if (!audioToggle) return;
+  audioToggle.setAttribute('aria-pressed', String(isPlaying));
+  audioToggle.setAttribute('aria-label', isPlaying ? 'Mute music' : 'Unmute music');
+}
 
 function setAudioState(shouldPlay) {
-  if (!audioToggle) return;
+  if (!bgMusic) return;
 
-  audioPlaying = shouldPlay;
-  audioToggle.setAttribute('aria-pressed', String(audioPlaying));
-  audioToggle.setAttribute('aria-label', audioPlaying ? 'Mute music' : 'Unmute music');
-
-  if (bgMusic) {
-    if (audioPlaying) {
-      bgMusic.muted = false;
-      bgMusic.volume = 0.7;
-      bgMusic.play().catch(() => {});
-    } else {
-      bgMusic.muted = true;
-      bgMusic.pause();
-    }
+  if (shouldPlay) {
+    bgMusic.muted = false;
+    bgMusic.volume = 0.7;
+    bgMusic
+      .play()
+      .then(() => showAudioState(true))
+      .catch(() => showAudioState(false));
+  } else {
+    bgMusic.pause();
+    showAudioState(false);
   }
 }
+
+// Start the nasheed as soon as the card opens. Browsers only allow sound after the
+// visitor interacts with the page, so if this first attempt is blocked, start it on
+// their very first touch, click or key press anywhere.
+function startNasheedEarly() {
+  if (!bgMusic) return;
+
+  const gestureEvents = ['pointerdown', 'touchend', 'click', 'keydown'];
+  const onFirstGesture = (event) => {
+    if (event.target.closest && event.target.closest('#audioToggle')) return;
+    gestureEvents.forEach((type) => document.removeEventListener(type, onFirstGesture, true));
+    if (!userMutedAudio && !audioPlaying) setAudioState(true);
+  };
+
+  bgMusic.volume = 0.7;
+  bgMusic
+    .play()
+    .then(() => showAudioState(true))
+    .catch(() => {
+      gestureEvents.forEach((type) => document.addEventListener(type, onFirstGesture, true));
+    });
+}
+
+startNasheedEarly();
 
 const ceremonyOverlay = document.getElementById('ceremonyOverlay');
 const ceremonyStage = document.getElementById('ceremonyStage');
@@ -60,7 +89,7 @@ function openCardFromCeremony() {
   if (!ceremonyOverlay || ceremonyOverlay.dataset.opening === 'true') return;
   ceremonyOverlay.dataset.opening = 'true';
 
-  setAudioState(true);
+  if (!userMutedAudio && !audioPlaying) setAudioState(true);
   ceremonyOverlay.classList.add('is-dissolving');
 
   setTimeout(() => {
@@ -328,6 +357,7 @@ if (addToCalendarBtn) {
 
 if (audioToggle) {
   audioToggle.addEventListener('click', () => {
+    userMutedAudio = audioPlaying;
     setAudioState(!audioPlaying);
   });
 }
