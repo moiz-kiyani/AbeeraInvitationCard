@@ -96,6 +96,10 @@ body.ceremony-locked {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  /* Leaves reach ~45% of the card width down; keep content clear of them and of the tap hint */
+  padding-top: calc(min(100vw, 440px) * 0.42);
+  padding-bottom: calc(9vh + 30px);
+  padding-bottom: calc(9dvh + 30px);
   align-items: center;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -156,7 +160,8 @@ body.ceremony-locked {
 .ceremony-hands-wrap {
   position: relative;
   width: 100%;
-  height: 320px;
+  height: min(320px, calc(min(100vw, 440px) * 0.72));
+  flex-shrink: 0;
   z-index: 4;
   pointer-events: none;
   user-select: none;
@@ -656,7 +661,7 @@ body.is-revealed .hero-location {
 
 @media (max-width: 480px) {
   .hero-location {
-    font-size: clamp(8px, 2.4vw, 10.5px);
+    font-size: min(10.5px, calc((100vw - 60px) / 35));
     letter-spacing: 0.08em;
   }
 }
