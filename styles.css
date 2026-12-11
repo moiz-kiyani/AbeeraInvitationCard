@@ -632,6 +632,17 @@ body.is-revealed .hero-location {
   margin-bottom: 10px;
 }
 
+.hero-inshallah {
+  display: block;
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.6;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
 .hero-location {
   font-family: var(--font-sans);
   font-size: 10.5px;
