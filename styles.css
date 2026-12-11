@@ -13,6 +13,7 @@
 
   --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -604,10 +605,13 @@ body.is-revealed .hero-location {
 }
 
 .couple-names .amp {
-  font-family: var(--font-serif);
-  font-size: 25px;
-  margin: 4px 0;
-  color: var(--text-dark);
+  font-family: var(--font-script);
+  font-size: 40px;
+  line-height: 1;
+  margin: 2px 0 8px;
+  color: var(--gold);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .hero-date {
@@ -1258,9 +1262,13 @@ body.is-revealed .hero-location {
 }
 
 .footer-names .amp {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  margin: 4px 0;
+  font-family: var(--font-script);
+  font-size: 32px;
+  line-height: 1;
+  margin: 2px 0 6px;
+  color: var(--gold-line);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .footer-rule {
