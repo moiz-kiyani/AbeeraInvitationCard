@@ -333,28 +333,55 @@ if (audioToggle) {
 }
 
 // RSVP Form Submission
+// RSVP via WhatsApp: opens WhatsApp with the guest's reply ready to send to the family.
+// Each submit button carries its number in data-whatsapp (international format, digits only).
+
 const rsvpForm = document.getElementById('rsvpForm');
 const rsvpSuccess = document.getElementById('rsvpSuccess');
 const rsvpSuccessText = document.getElementById('rsvpSuccessText');
 const rsvpResetBtn = document.getElementById('rsvpResetBtn');
 
+function buildRsvpMessage({ name, attending, guests, note }) {
+  const lines = [
+    'Assalam o Alaikum!',
+    "RSVP for Abeera & Mustafa's Nikkah (27 December 2026)",
+    '',
+    `Name: ${name}`,
+    `Attending: ${attending === 'yes' ? 'Yes, joyfully accept' : 'No, regretfully decline'}`,
+  ];
+  if (attending === 'yes') lines.push(`Number of guests: ${guests}`);
+  if (note) lines.push(`Message: ${note}`);
+  return lines.join('\n');
+}
+
 if (rsvpForm && rsvpSuccess) {
   rsvpForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const nameInput = document.getElementById('fullName');
+    const name = nameInput.value.trim();
 
-    if (!nameInput.value.trim()) {
+    if (!name) {
       nameInput.focus();
       return;
     }
 
     const attending = rsvpForm.querySelector('input[name="attending"]:checked')?.value;
     const guests = document.getElementById('guests').value || '1';
+    const note = document.getElementById('message').value.trim();
+
+    const number =
+      e.submitter?.dataset.whatsapp ||
+      rsvpForm.querySelector('[data-whatsapp]').dataset.whatsapp;
+    const url = `https://wa.me/${number}?text=${encodeURIComponent(
+      buildRsvpMessage({ name, attending, guests, note })
+    )}`;
+    const opened = window.open(url, '_blank');
+    if (!opened) window.location.href = url;
 
     rsvpSuccessText.textContent =
       attending === 'yes'
-        ? `We cannot wait to celebrate with you, ${nameInput.value.trim()} (${guests} guest${Number(guests) > 1 ? 's' : ''}).`
-        : `Thank you for letting us know, ${nameInput.value.trim()}. You will be missed at the Nikkah.`;
+        ? `We cannot wait to celebrate with you, ${name}. Please tap Send in WhatsApp to deliver your RSVP.`
+        : `Thank you for letting us know, ${name}. Please tap Send in WhatsApp to deliver your reply.`;
 
     rsvpForm.hidden = true;
     rsvpSuccess.hidden = false;
