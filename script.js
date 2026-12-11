@@ -334,11 +334,12 @@ if (addToCalendarBtn) {
       'BEGIN:VEVENT',
       'UID:abeera-mustafa-20261227@nikkah',
       'DTSTAMP:20261208T120000Z',
-      'DTSTART:20261227T073000Z',
-      'DTEND:20261227T120000Z',
+      // Local (floating) times: calendars show 12:30 PM - 5:00 PM with no second time zone
+      'DTSTART:20261227T123000',
+      'DTEND:20261227T170000',
       'SUMMARY:Nikkah of Abeera with Mustafa',
       'LOCATION:Des Pardes Restaurant\\, Saidpur Village\\, Islamabad\\, Pakistan',
-      'DESCRIPTION:Guest Arrival at 12:30 PM\\, Nikkah at 2:00 PM\\, Lunch at 3:00 PM.',
+      'DESCRIPTION:Guest Arrival at 12:30 PM\\, Nikkah at 2:00 PM\\, Lunch at 3:00 PM (Pakistan time).',
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');
