@@ -1282,7 +1282,8 @@ body.is-revealed .hero-location {
   margin-bottom: 10px;
   font-family: var(--font-sans);
   font-size: 10px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
   color: var(--text-muted);
   text-align: center;
 }
@@ -1295,7 +1296,23 @@ body.is-revealed .hero-location {
 
 .whatsapp-buttons .submit-btn {
   margin-top: 0;
+  padding: 12px 16px;
   letter-spacing: 0.12em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.wa-name {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.wa-number {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
 }
 
 .rsvp-success {
@@ -1395,5 +1412,16 @@ body.is-revealed .hero-location {
   .lang-floating,
   .audio-fab {
     right: 14px;
+  }
+}
+
+/* Smallest phones (e.g. iPhone SE 1st gen): keep RSVP labels on one line */
+@media (max-width: 350px) {
+  .whatsapp-label {
+    letter-spacing: 0.05em;
+  }
+
+  .wa-name {
+    letter-spacing: 0.08em;
   }
 }
