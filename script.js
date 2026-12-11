@@ -250,7 +250,7 @@ window.addEventListener('DOMContentLoaded', runRingCeremonyIntro);
 
 // Scroll Reveal Observer for lower sections
 const revealTargets = document.querySelectorAll(
-  '.countdown-card, .venue-section, .schedule-arch-wrap, .schedule-item, .story-header, .timeline-entry, .faq-section, .rsvp-section, .site-footer'
+  '.countdown-card, .venue-section, .schedule-arch-wrap, .schedule-item, .rsvp-section'
 );
 revealTargets.forEach((el) => el.classList.add('reveal-on-scroll'));
 
@@ -293,19 +293,6 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
-
-// FAQ Accordion
-document.querySelectorAll('.faq-question').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const item = btn.closest('.faq-item');
-    const answer = item.querySelector('.faq-answer');
-    const isOpen = item.classList.contains('is-open');
-
-    item.classList.toggle('is-open', !isOpen);
-    btn.setAttribute('aria-expanded', String(!isOpen));
-    answer.hidden = isOpen;
-  });
-});
 
 // Add to Calendar (.ics download)
 const addToCalendarBtn = document.getElementById('addToCalendarBtn');
