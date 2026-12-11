@@ -342,14 +342,9 @@ if (rsvpForm && rsvpSuccess) {
   rsvpForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const nameInput = document.getElementById('fullName');
-    const emailInput = document.getElementById('email');
 
     if (!nameInput.value.trim()) {
       nameInput.focus();
-      return;
-    }
-    if (!emailInput.value.trim() || !emailInput.validity.valid) {
-      emailInput.focus();
       return;
     }
 
