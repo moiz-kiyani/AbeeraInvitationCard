@@ -630,6 +630,17 @@ body.is-revealed .hero-location {
   color: var(--text-muted);
 }
 
+.hero-location span {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .hero-location {
+    font-size: clamp(8px, 2.4vw, 10.5px);
+    letter-spacing: 0.08em;
+  }
+}
+
 .hero-table-wrap {
   margin-top: 12px;
   width: 100%;
