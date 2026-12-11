@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abeera &amp; Mustafa — Nikkah Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Music from Recording -->
+  <audio id="bgMusic" src="assets/music.m4a" loop preload="auto"></audio>
+
+  <!-- Opening Ring Ceremony Intro -->
+  <div
+    class="ceremony-overlay"
+    id="ceremonyOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Wedding ring ceremony animation"
+  >
+    <div class="ceremony-stage" id="ceremonyStage">
+      <img
+        src="assets/top-greenery.png"
+        alt=""
+        class="ceremony-top-greenery"
+        aria-hidden="true"
+      />
+
+      <div class="ceremony-header">
+        <p class="ceremony-title">It’s finally happening&hellip;</p>
+      </div>
+
+      <!-- Hands & Ring Stage (ONLY Female Left Hand + Male Right Hand + ONE Ring) -->
+      <div class="ceremony-hands-wrap" id="ceremonyHandsWrap">
+        <!-- Male Right Hand (behind female hand, places ring onto 4th finger, then withdraws) -->
+        <div class="groom-place-wrap" id="groomPlaceWrap">
+          <img
+            src="assets/groom-hand.png"
+            alt="Groom's right hand"
+            class="groom-place-img"
+          />
+        </div>
+
+        <!-- Female Left Hand + Split-Layer 3D Gold Ring -->
+        <div class="bride-hand-wrap" id="brideHandWrap">
+          <!-- Back arc of gold ring (behind bride's finger) -->
+          <div class="wedding-ring-piece wedding-ring-back" id="ringBack" aria-hidden="true">
+            <svg viewBox="0 0 24 32" width="100%" height="100%" fill="none">
+              <defs>
+                <linearGradient id="bandGoldBack" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#b58d3c" />
+                  <stop offset="50%" stop-color="#8b6620" />
+                  <stop offset="100%" stop-color="#a88032" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 12 2.5 A 5.2 13.5 0 0 1 12 29.5"
+                stroke="url(#bandGoldBack)"
+                stroke-width="4.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <img
+            src="assets/bride-hand.png"
+            alt="Bride's hand"
+            class="bride-hand-img"
+          />
+
+          <!-- Front arc of gold ring (wraps over bride's ring finger) -->
+          <div class="wedding-ring-piece wedding-ring-front" id="ringFront" aria-hidden="true">
+            <svg viewBox="0 0 24 32" width="100%" height="100%" fill="none">
+              <defs>
+                <linearGradient id="bandGoldFront" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0b8" />
+                  <stop offset="35%" stop-color="#dfb862" />
+                  <stop offset="75%" stop-color="#ad8430" />
+                  <stop offset="100%" stop-color="#efd07e" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 12 2.5 A 5.2 13.5 0 0 0 12 29.5"
+                stroke="url(#bandGoldFront)"
+                stroke-width="4.4"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 10.2 5.5 A 4.8 11.5 0 0 0 8.5 18"
+                stroke="#fffbe4"
+                stroke-width="1.1"
+                stroke-linecap="round"
+                opacity="0.85"
+              />
+            </svg>
+            <span class="ring-sparkle" id="ringSparkle" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="ceremony-hint" aria-hidden="true">TAP ANYWHERE TO OPEN</p>
+
+      <div class="ceremony-cream-veil" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Floating Bottom-Right Audio Button -->
+  <button
+    type="button"
+    class="audio-fab"
+    id="audioToggle"
+    aria-label="Unmute music"
+    aria-pressed="false"
+    title="Toggle ambient music"
+  >
+    <svg class="icon-muted" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="22" y1="9" x2="16" y2="15"></line>
+      <line x1="16" y1="9" x2="22" y2="15"></line>
+    </svg>
+    <svg class="icon-sound" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+  </button>
+
+  <main class="invitation-page">
+    <!-- SECTION 1: HERO -->
+    <section class="hero" aria-label="Wedding Invitation">
+      <div class="hero-top-art">
+        <img
+          src="assets/top-greenery.png"
+          alt=""
+          class="top-greenery"
+          aria-hidden="true"
+        />
+        <img
+          src="assets/chandelier.png"
+          alt="Vintage crystal chandelier"
+          class="hero-chandelier"
+        />
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="heroEyebrow">WE JOYFULLY INVITE YOU<br />TO OUR DAUGHTER&rsquo;S NIKKAH</p>
+
+        <h1 class="couple-names">
+          <span class="name-line">ABEERA</span>
+          <span class="amp">&amp;</span>
+          <span class="name-line">MUSTAFA</span>
+        </h1>
+
+        <div class="gold-divider" aria-hidden="true">
+          <span class="line"></span>
+          <span class="diamond"></span>
+          <span class="line"></span>
+        </div>
+
+        <p class="hero-date" data-i18n="heroDate">June 14, 2027</p>
+        <p class="hero-location">VILLA SAN GIACOMO &middot; POSITANO</p>
+      </div>
+
+      <div class="hero-table-wrap">
+        <img
+          src="assets/banquet-table.png"
+          alt="Banquet wedding table with white florals and wooden chairs"
+          class="hero-table"
+        />
+      </div>
+    </section>
+
+    <!-- SECTION 2: COUNTDOWN -->
+    <section class="countdown-section" aria-label="Countdown">
+      <div class="double-gold-frame countdown-card">
+        <div class="double-gold-inner">
+          <h2 class="section-title" data-i18n="countdownTitle">COUNTDOWN</h2>
+          <p class="section-subtitle" data-i18n="countdownSubtitle">
+            TO THE MOST SPECIAL DAY OF OUR<br />LIVES
+          </p>
+
+          <div class="countdown-grid" role="timer" aria-live="off">
+            <div class="countdown-unit">
+              <span class="count-num" id="cd-days">188</span>
+              <span class="count-label" data-i18n="days">DAYS</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="count-num" id="cd-hours">03</span>
+              <span class="count-label" data-i18n="hours">HOURS</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="count-num" id="cd-minutes">55</span>
+              <span class="count-label" data-i18n="minutes">MINUTES</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="count-num" id="cd-seconds">08</span>
+              <span class="count-label" data-i18n="seconds">SECONDS</span>
+            </div>
+          </div>
+
+          <div class="center-diamond" aria-hidden="true"></div>
+        </div>
+        <img
+          src="assets/leaf-sprig.png"
+          alt=""
+          class="countdown-sprig"
+          aria-hidden="true"
+        />
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE VENUE -->
+    <section class="venue-section" aria-label="The Venue">
+      <h2 class="section-title" data-i18n="venueTitle">THE VENUE</h2>
+      <p class="section-subtitle" data-i18n="venueSubtitle">
+        WHERE WE'LL CELEBRATE OUR<br />LOVE
+      </p>
+
+      <div class="venue-arch-map">
+        <iframe
+          title="Villa San Giacomo, Positano Map"
+          src="https://maps.google.com/maps?q=Villa%20San%20Giacomo,%20Via%20Santa%20Croce%2016,%2084017%20Positano%20SA,%20Italy&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <h3 class="venue-name">VILLA SAN GIACOMO</h3>
+      <p class="venue-address">
+        Via Santa Croce<br />
+        16, 84017 Positano SA, Italy
+      </p>
+
+      <div class="venue-actions">
+        <a
+          class="outline-btn"
+          href="https://www.google.com/maps/dir/?api=1&destination=Villa+San+Giacomo+Via+Santa+Croce+16+84017+Positano+SA+Italy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span data-i18n="getDirections">GET DIRECTIONS</span>
+        </a>
+
+        <button type="button" class="outline-btn" id="addToCalendarBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <line x1="12" y1="14" x2="12" y2="18"></line>
+            <line x1="10" y1="16" x2="14" y2="16"></line>
+          </svg>
+          <span data-i18n="addToCalendar">ADD TO CALENDAR</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WEDDING DAY SCHEDULE -->
+    <section class="schedule-section" aria-label="Wedding Day Schedule">
+      <div class="schedule-arch-wrap">
+        <div class="schedule-arch">
+          <p class="arch-eyebrow" data-i18n="weddingDay">WEDDING DAY</p>
+          <h2 class="arch-date" data-i18n="archDate">JUNE 14, 2027</h2>
+
+          <div class="arch-rule" aria-hidden="true"></div>
+
+          <div class="schedule-item">
+            <p class="schedule-time">2:30 PM</p>
+            <h3 class="schedule-title" data-i18n="ceremony">CEREMONY</h3>
+            <p class="schedule-desc" data-i18n="ceremonyDesc">
+              Vows, rings, and the moment we say yes.
+            </p>
+          </div>
+
+          <div class="schedule-item">
+            <p class="schedule-time">5:00 PM</p>
+            <h3 class="schedule-title" data-i18n="dinner">DINNER</h3>
+            <p class="schedule-desc" data-i18n="dinnerDesc">
+              A seated dinner with toasts from the people we love.
+            </p>
+          </div>
+
+          <div class="schedule-item">
+            <p class="schedule-time">7:00 PM</p>
+            <h3 class="schedule-title" data-i18n="party">PARTY</h3>
+            <p class="schedule-desc" data-i18n="partyDesc">
+              Our first dance, then the floor is all yours.
+            </p>
+          </div>
+
+          <div class="center-diamond" aria-hidden="true"></div>
+        </div>
+
+        <img
+          src="assets/floral-urn.png"
+          alt="Classical stone urn with white roses and greenery"
+          class="schedule-urn"
+        />
+      </div>
+    </section>
+
+    <!-- SECTION 5: OUR LOVE STORY -->
+    <section class="story-section" aria-label="Our Love Story">
+      <div class="story-header">
+        <p class="eyebrow" data-i18n="storyEyebrow">HOW IT ALL BEGAN</p>
+        <h2 class="section-title" data-i18n="storyTitle">OUR LOVE STORY</h2>
+        <img
+          src="assets/leaf-sprig.png"
+          alt=""
+          class="story-sprig"
+          aria-hidden="true"
+        />
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <article class="timeline-entry timeline-left">
+          <span class="timeline-node" aria-hidden="true"></span>
+          <p class="timeline-date">MARCH 18, 2023</p>
+          <h3 class="timeline-title">THE DAY WE MET</h3>
+          <p class="timeline-body">
+            A rainy afternoon, one free seat in a cozy café, and a conversation that lasted three hours.
+          </p>
+        </article>
+
+        <article class="timeline-entry timeline-right">
+          <span class="timeline-node" aria-hidden="true"></span>
+          <p class="timeline-date">JANUARY 1, 2024</p>
+          <h3 class="timeline-title">SAYING "I LOVE YOU"</h3>
+          <p class="timeline-body">
+            Midnight on New Year's, surrounded by fireworks. Not planned, just right.
+          </p>
+        </article>
+
+        <article class="timeline-entry timeline-left">
+          <span class="timeline-node" aria-hidden="true"></span>
+          <p class="timeline-date">SEPTEMBER 10, 2025</p>
+          <h3 class="timeline-title">THE PROPOSAL</h3>
+          <p class="timeline-body">
+            An evening walk, our favorite bench, shaky hands, and an instant yes.
+          </p>
+        </article>
+
+        <div class="timeline-end-diamond" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: QUESTIONS & ANSWERS -->
+    <section class="faq-section" aria-label="Questions and Answers">
+      <p class="eyebrow" data-i18n="faqEyebrow">GOOD TO KNOW</p>
+      <h2 class="section-title faq-heading" data-i18n="faqTitle">
+        QUESTIONS &amp;<br />ANSWERS
+      </h2>
+
+      <div class="double-gold-frame faq-card">
+        <div class="double-gold-inner faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>IS THERE PARKING AT THE VENUE?</span>
+              <span class="faq-diamond" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, parking is available at the site.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>WHAT IS THE DRESS CODE?</span>
+              <span class="faq-diamond" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Formal / Black Tie Optional. Light, breathable fabrics are warmly encouraged for our June celebration on the Amalfi Coast.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>DO YOU ACCOMMODATE DIETARY RESTRICTIONS?</span>
+              <span class="faq-diamond" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Of course. Please note any allergies, vegetarian, vegan, or gluten-free requirements in the RSVP form below.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>CAN I BRING A PLUS-ONE?</span>
+              <span class="faq-diamond" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Due to venue capacity, we can only accommodate guests named on your invitation. Please reach out if you have any questions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CONFIRM YOUR PRESENCE / RSVP -->
+    <section class="rsvp-section" aria-label="RSVP">
+      <h2 class="section-title rsvp-heading" data-i18n="rsvpTitle">
+        CONFIRM YOUR<br />PRESENCE
+      </h2>
+      <p class="section-subtitle rsvp-subtitle" data-i18n="rsvpSubtitle">
+        KINDLY RESPOND BY MARCH 14, 2027
+      </p>
+
+      <div class="double-gold-frame rsvp-card">
+        <div class="double-gold-inner">
+          <form id="rsvpForm" class="rsvp-form" novalidate>
+            <div class="field-group">
+              <label for="fullName" data-i18n="labelName">FULL NAME</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Your name"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="email" data-i18n="labelEmail">EMAIL</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="your.email@example.com"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" data-i18n="labelAttending">WILL YOU BE ATTENDING?</span>
+              <div class="radio-stack">
+                <label class="radio-option">
+                  <input type="radio" name="attending" value="yes" checked />
+                  <span class="radio-custom" aria-hidden="true"></span>
+                  <span data-i18n="accept">Joyfully Accept</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="attending" value="no" />
+                  <span class="radio-custom" aria-hidden="true"></span>
+                  <span data-i18n="decline">Regretfully Decline</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="guests" data-i18n="labelGuests">NUMBER OF GUESTS</label>
+              <input
+                type="number"
+                id="guests"
+                name="guests"
+                min="1"
+                max="10"
+                value="1"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="dietary" data-i18n="labelDietary">DIETARY RESTRICTIONS</label>
+              <input
+                type="text"
+                id="dietary"
+                name="dietary"
+                placeholder="e.g. vegetarian, vegan, allergies"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="message" data-i18n="labelMessage">MESSAGE (OPTIONAL)</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="3"
+                placeholder="Leave a message or a note"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" data-i18n="sendRsvp">SEND RSVP</button>
+          </form>
+
+          <div id="rsvpSuccess" class="rsvp-success" hidden>
+            <div class="center-diamond" aria-hidden="true"></div>
+            <h3 class="rsvp-success-title">Thank You</h3>
+            <p class="rsvp-success-text" id="rsvpSuccessText"></p>
+            <button type="button" class="outline-btn" id="rsvpResetBtn">EDIT RESPONSE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: FOOTER -->
+    <footer class="site-footer">
+      <img
+        src="assets/chandelier.png"
+        alt="Vintage crystal chandelier"
+        class="footer-chandelier"
+      />
+
+      <div class="footer-names">
+        <span class="name-line">ABEERA</span>
+        <span class="amp">&amp;</span>
+        <span class="name-line">MUSTAFA</span>
+      </div>
+
+      <div class="arch-rule footer-rule" aria-hidden="true"></div>
+
+      <p class="footer-contact-label" data-i18n="footerContact">
+        FOR ANY QUESTIONS, PLEASE GET IN<br />TOUCH
+      </p>
+      <a href="mailto:sarah@email.com" class="footer-email">sarah@email.com</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
