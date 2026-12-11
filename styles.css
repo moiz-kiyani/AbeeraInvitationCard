@@ -133,6 +133,15 @@ body.ceremony-locked {
   filter: drop-shadow(0 2px 6px rgba(155, 120, 48, 0.2));
 }
 
+.ceremony-bismillah {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-weight: 400;
+  font-size: clamp(24px, 6.4vw, 32px);
+  line-height: 1.9;
+  color: #8c6d32;
+  margin: 0 0 6px;
+}
+
 .ceremony-title {
   font-family: var(--font-serif);
   font-style: italic;

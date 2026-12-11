@@ -87,7 +87,7 @@ function runRingCeremonyIntro() {
     ceremonyStage.addEventListener('click', openCardFromCeremony, { once: true });
   }
 
-  // Fade in header ("It's finally happening...")
+  // Fade in header (Bismillah + "It's happening...")
   setTimeout(() => {
     ceremonyOverlay.classList.add('is-approaching');
   }, 150);
