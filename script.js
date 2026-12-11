@@ -268,8 +268,8 @@ const revealObserver = new IntersectionObserver(
 
 revealTargets.forEach((el) => revealObserver.observe(el));
 
-// Target date: June 14, 2027 at 2:30 PM CEST (Positano, Italy)
-const WEDDING_DATE = new Date('2027-06-14T14:30:00+02:00').getTime();
+// Target date: December 27, 2026 at 2:30 PM CET (Positano, Italy)
+const WEDDING_DATE = new Date('2026-12-27T14:30:00+01:00').getTime();
 
 function updateCountdown() {
   const now = Date.now();
@@ -316,10 +316,10 @@ if (addToCalendarBtn) {
       'VERSION:2.0',
       'PRODID:-//Sarah & Joey Wedding//EN',
       'BEGIN:VEVENT',
-      'UID:sarah-joey-20270614@wedding',
+      'UID:abeera-mustafa-20261227@nikkah',
       'DTSTAMP:20261208T120000Z',
-      'DTSTART:20270614T123000Z',
-      'DTEND:20270614T220000Z',
+      'DTSTART:20261227T133000Z',
+      'DTEND:20261227T230000Z',
       'SUMMARY:Sarah & Joey Wedding',
       'LOCATION:Villa San Giacomo\\, Via Santa Croce 16\\, 84017 Positano SA\\, Italy',
       'DESCRIPTION:Ceremony at 2:30 PM\\, Dinner at 5:00 PM\\, Party at 7:00 PM.',
