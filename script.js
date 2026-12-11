@@ -33,8 +33,9 @@ function setAudioState(shouldPlay) {
 // Start the nasheed as soon as the card opens. Browsers only allow sound after the
 // visitor interacts with the page, so if this first attempt is blocked, start it on
 // their very first touch, click or key press anywhere.
+// Resolves true if sound started without any tap, false if the browser blocked it.
 function startNasheedEarly() {
-  if (!bgMusic) return;
+  if (!bgMusic) return Promise.resolve(false);
 
   const gestureEvents = ['pointerdown', 'touchend', 'click', 'keydown'];
   const onFirstGesture = (event) => {
@@ -44,15 +45,19 @@ function startNasheedEarly() {
   };
 
   bgMusic.volume = 0.7;
-  bgMusic
+  return bgMusic
     .play()
-    .then(() => showAudioState(true))
+    .then(() => {
+      showAudioState(true);
+      return true;
+    })
     .catch(() => {
       gestureEvents.forEach((type) => document.addEventListener(type, onFirstGesture, true));
+      return false;
     });
 }
 
-startNasheedEarly();
+const earlyAudioStarted = startNasheedEarly();
 
 const ceremonyOverlay = document.getElementById('ceremonyOverlay');
 const ceremonyStage = document.getElementById('ceremonyStage');
@@ -112,9 +117,37 @@ function runRingCeremonyIntro() {
 
   document.body.classList.add('ceremony-locked');
 
-  if (ceremonyStage) {
-    ceremonyStage.addEventListener('click', openCardFromCeremony, { once: true });
+  // If the phone allows sound right away, the hands animation and music start together.
+  // If it blocks sound until a tap, show "Tap to begin": that tap starts both, and the
+  // next tap opens the card.
+  const ceremonyHint = ceremonyOverlay.querySelector('.ceremony-hint');
+  let ceremonyStarted = false;
+  if (ceremonyHint) ceremonyHint.textContent = '';
+
+  function beginCeremony() {
+    if (ceremonyStarted) return;
+    ceremonyStarted = true;
+    if (ceremonyHint) ceremonyHint.textContent = 'TAP ANYWHERE TO OPEN';
+    requestAnimationFrame(renderFrame);
   }
+
+  if (ceremonyStage) {
+    ceremonyStage.addEventListener('click', () => {
+      if (!ceremonyStarted) {
+        if (!userMutedAudio && !audioPlaying) setAudioState(true);
+        beginCeremony();
+        return;
+      }
+      openCardFromCeremony();
+    });
+  }
+
+  const showTapToBegin = () => {
+    if (!ceremonyStarted && ceremonyHint) ceremonyHint.textContent = 'TAP TO BEGIN';
+  };
+  // A blocked browser answers immediately; an allowed one answers once the song is ready.
+  earlyAudioStarted.then((soundStarted) => (soundStarted ? beginCeremony() : showTapToBegin()));
+  setTimeout(showTapToBegin, 2500); // slow connection: don't leave the screen without a hint
 
   // Fade in header (Bismillah + "It's happening...")
   setTimeout(() => {
@@ -271,8 +304,6 @@ function runRingCeremonyIntro() {
       requestAnimationFrame(renderFrame);
     }
   }
-
-  requestAnimationFrame(renderFrame);
 }
 
 window.addEventListener('DOMContentLoaded', runRingCeremonyIntro);
