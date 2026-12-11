@@ -314,13 +314,13 @@ if (addToCalendarBtn) {
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Sarah & Joey Wedding//EN',
+      'PRODID:-//Abeera & Mustafa Nikkah//EN',
       'BEGIN:VEVENT',
       'UID:abeera-mustafa-20261227@nikkah',
       'DTSTAMP:20261208T120000Z',
       'DTSTART:20261227T093000Z',
       'DTEND:20261227T190000Z',
-      'SUMMARY:Sarah & Joey Wedding',
+      'SUMMARY:Nikkah of Abeera with Mustafa',
       'LOCATION:Des Pardes Restaurant\\, Saidpur Village\\, Islamabad\\, Pakistan',
       'DESCRIPTION:Ceremony at 2:30 PM\\, Dinner at 5:00 PM\\, Party at 7:00 PM.',
       'END:VEVENT',
@@ -331,7 +331,7 @@ if (addToCalendarBtn) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'sarah-and-joey-wedding.ics';
+    link.download = 'abeera-mustafa-nikkah.ics';
     document.body.appendChild(link);
     link.click();
     link.remove();
