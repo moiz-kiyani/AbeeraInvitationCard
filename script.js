@@ -52,11 +52,6 @@ function startNasheedEarly() {
     });
 }
 
-// Plays once; when it ends, show the button as off so a tap replays it from the start.
-if (bgMusic) {
-  bgMusic.addEventListener('ended', () => showAudioState(false));
-}
-
 startNasheedEarly();
 
 const ceremonyOverlay = document.getElementById('ceremonyOverlay');
