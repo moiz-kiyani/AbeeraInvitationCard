@@ -765,6 +765,38 @@ body.is-revealed .hero-location {
   margin-top: 10px;
 }
 
+.venue-section .venue-eyebrow {
+  margin-top: 0;
+}
+
+.venue-script-name {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: min(44px, calc((min(100vw, 440px) - 60px) / 8.8));
+  line-height: 1.2;
+  color: var(--gold);
+  margin-top: 10px;
+}
+
+.venue-place {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-top: 6px;
+}
+
+/* Full-width watercolor; its painted edges are pre-tinted to the linen card colour */
+.venue-illustration {
+  margin: 22px -26px 0;
+}
+
+.venue-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .venue-arch-map {
   margin: 30px auto 26px;
   width: 100%;
