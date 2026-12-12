@@ -370,7 +370,7 @@ if (addToCalendarBtn) {
       'DTEND:20261227T170000',
       'SUMMARY:Nikkah of Abeera with Mustafa',
       'LOCATION:Des Pardes Restaurant\\, Saidpur Village\\, Islamabad\\, Pakistan',
-      'DESCRIPTION:Guest Arrival at 12:30 PM\\, Nikkah at 2:00 PM\\, Lunch at 3:00 PM (Pakistan time).',
+      'DESCRIPTION:Guest Arrival at 12:30 PM\\, Nikkah at 2:00 PM\\, Lunch at 2:30 PM (Pakistan time).',
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');
